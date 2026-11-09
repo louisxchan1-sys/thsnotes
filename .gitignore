@@ -1,3 +1,5 @@
 site/
 __pycache__/
 site-concepts/
+detailed/_src/
+detailed/_site/
