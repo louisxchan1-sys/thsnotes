@@ -1,0 +1,25 @@
+INHERIT: ../mkdocs.yml
+site_name: HKDSE 旅遊與款待 精讀筆記（概念分頁版）
+docs_dir: _src
+site_dir: _site
+extra_css:
+  - stylesheets/extra.css
+  - detailed.css
+extra_javascript:
+  - detailed.js
+plugins:
+  - search
+  - print-site:
+      add_to_navigation: true
+      exclude:
+        - index.md
+      print_page_title: 列印全部筆記
+      add_print_site_banner: false
+      add_table_of_contents: true
+      toc_title: 目錄
+      toc_depth: 2
+      add_full_urls: false
+      enumerate_headings: false
+      enumerate_figures: false
+      add_cover_page: true
+      cover_page_template: ../overrides/print_cover.tpl

@@ -1,0 +1,65 @@
+/* ===== 精讀筆記概念分頁版：A4 直向、正文 14pt、每個概念開新頁 ===== */
+@page { size: A4; margin: 14mm; }
+
+@media print {
+  :root, [data-md-color-scheme] { --md-default-bg-color: #fff; --md-default-fg-color: #000; --md-typeset-color: #111; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-top, .md-content__button, .headerlink, .md-source, .md-search { display: none !important; }
+  .md-main__inner, .md-content__inner, .md-content { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+
+  body, .md-typeset { font-size: 14pt !important; line-height: 1.45 !important; }
+  .md-typeset p { margin: .4em 0 !important; }
+  .md-typeset ul, .md-typeset ol { margin: .3em 0 .3em 1.1em !important; }
+  .md-typeset li { margin: .15em 0 !important; }
+  .md-typeset hr { display: none; }
+  .md-typeset .freq { font-size: 11pt !important; color: #555; border-left: 3px solid #e65100; padding-left: .5em; }
+  .md-typeset mark { background: #ffe082 !important; color: #000 !important; font-weight: 700; }
+
+  /* 標題 */
+  #print-site-page section.print-page > h1, .md-typeset h1 { font-size: 22pt !important; color: #00695c !important; font-weight: 700 !important; margin: 0 0 .4em !important; }
+  .md-typeset h2 { font-size: 18pt !important; color: #00695c !important; font-weight: 700 !important;
+    border-bottom: 1.5pt solid #00897b; padding-bottom: 2pt; margin: .8em 0 .4em !important; }
+  .md-typeset h3 { font-size: 15pt !important; color: #00695c; font-weight: 700 !important; margin: .8em 0 .3em !important; }
+  .md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 { break-after: avoid; page-break-after: avoid; }
+
+  /* 每個概念開新頁；每章由新頁開始 */
+  .md-typeset .newpage { break-before: page; page-break-before: always; margin-top: 0 !important; }
+  #print-site-page section.print-page { break-before: page; page-break-before: always; }
+
+  /* 表格：可跨頁、行不拆、表頭每頁重複 */
+  .md-typeset table:not([class]) { font-size: 12.5pt !important; display: table; width: 100%; border: 1pt solid #999; margin: .4em 0 !important; }
+  .md-typeset table:not([class]) th { background-color: #00897b !important; color: #fff !important; }
+  .md-typeset table:not([class]) td, .md-typeset table:not([class]) th { border: .5pt solid #bbb; padding: 3pt 6pt !important; line-height: 1.35; }
+  .md-typeset__scrollwrap, .md-typeset__table { overflow: visible !important; display: block; margin: 0 !important; }
+  .md-typeset tr { break-inside: avoid; page-break-inside: avoid; }
+  .md-typeset thead { display: table-header-group; }
+
+  /* 提示框 */
+  .md-typeset .admonition, .md-typeset details { font-size: 12.5pt !important; box-shadow: none; border-width: 1pt; margin: .5em 0 !important; break-inside: avoid; }
+  .md-typeset .admonition-title, .md-typeset summary { font-size: 12.5pt !important; }
+  .md-typeset details > :not(summary) { display: block !important; }
+  .md-typeset details > summary::after { display: none; }
+
+  /* 分頁標籤：全部展開並顯示標籤名 */
+  .md-typeset .tabbed-labels { display: none; }
+  .md-typeset .tabbed-set { border: none !important; padding: 0 !important; }
+  .md-typeset .tabbed-content { display: block !important; }
+  .md-typeset .tabbed-block { display: block !important; margin: 6pt 0; border-left: 2pt solid #00897b; padding-left: 8pt; }
+  .md-typeset .tabbed-block::before { content: attr(data-print-label); display: block; font-weight: 700; color: #00695c; }
+
+  /* 卡片並排、流程圖 */
+  .md-typeset .grid.cards > ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .md-typeset .grid.cards > ul > li { border: 1pt solid #ccc; box-shadow: none; break-inside: avoid; }
+  .md-typeset .mermaid { width: 70%; margin: 0 auto; break-inside: avoid; }
+
+  /* 封面及目錄 */
+  .print-cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+  .print-cover h1 { font-size: 28pt !important; color: #00695c; margin: 0 !important; }
+  .print-cover__sub { color: #555; letter-spacing: .1em; }
+  .print-cover__line { margin-top: 40mm; font-size: 13pt; }
+  #print-site-page .print-page-toc-title { font-size: 22pt !important; }
+  #print-site-page .print-page-toc-nav, #print-site-page .print-page-toc-nav li { font-size: 10pt !important; line-height: 1.22 !important; margin: 0 !important; }
+  #print-site-page .print-page-toc-nav ul { margin-top: 0 !important; margin-bottom: 0 !important; }
+  #print-site-page section.md-section > h1 { font-size: 13pt !important; color: #888 !important; }
+  #print-site-page section.md-section > h1 + section.print-page { break-before: auto; page-break-before: auto; }
+}
