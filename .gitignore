@@ -1,2 +1,11 @@
-site/
-__pycache__/
+/*
+!/.gitignore
+!/README.md
+!/主要筆記/
+筆記參考課文/
+99_存檔/
+desktop.ini
+Thumbs.db
+~$*
+!/.gitattributes
+01_歷屆原卷與MD_2012-2026/
